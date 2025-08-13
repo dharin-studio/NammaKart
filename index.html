@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NammaKart - Connect. Create. Sell.</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="assets/logo.png?height=40&width=120&text=NammaKart+Logo" alt="NammaKart Logo" class="logo-image">
+                <h2 class="logo-text">NammaKart</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <span class="gradient-text fade-in-text">Connect.</span>
+                    <span class="gradient-text fade-in-delay-1">Create.</span>
+                    <span class="gradient-text fade-in-delay-2">Sell.</span>
+                </h1>
+                <p class="hero-subtitle slide-in-text">
+                    A simple platform for artisans, small businesses, and skilled creators to share their work with the world.
+                </p>
+                <button class="explore-btn hover-lift" id="exploreBtn">
+                    <span>Explore Now</span>
+                    <div class="btn-glow"></div>
+                </button>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-image-container">
+                    <img src="assets/c1.png?height=400&width=500&text=Artisan+Marketplace" alt="Artisan Marketplace" class="hero-image">
+                    <div class="image-frame"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="login-section" id="loginSection">
+        <div class="login-container">
+            <h2 class="section-title">
+                <span class="gradient-text bounce-in-text">Choose Your Path</span>
+            </h2>
+            <p class="section-subtitle slide-in-text">
+                Join our community and start your journey today
+            </p>
+            <div class="login-cards">
+                <div class="login-card enterprise-card" data-type="enterprise">
+                    <div class="card-header">
+                        <div class="card-icon-large">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M3 21h18"/>
+                                <path d="M5 21V7l8-4v18"/>
+                                <path d="M19 21V11l-6-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Enterprise</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Large businesses looking to source authentic products and services from local artisans.
+                        </p>
+                        <ul class="card-features">
+                            <li>Bulk ordering</li>
+                            <li>Custom partnerships</li>
+                            <li>Priority support</li>
+                        </ul>
+                    </div>
+                    <button class="login-btn enterprise-btn">
+                        <span>Login as Enterprise</span>
+                    </button>
+                </div>
+                <div class="login-card seller-card" data-type="seller">
+                    <div class="card-header">
+                        <div class="card-icon-large">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="9" cy="21" r="1"/>
+                                <circle cx="20" cy="21" r="1"/>
+                                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Seller</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Artisans, creators, and small businesses ready to share their skills and products.
+                        </p>
+                        <ul class="card-features">
+                            <li>Easy product listing</li>
+                            <li>Skill sharing</li>
+                            <li>Simple payments</li>
+                        </ul>
+                    </div>
+                    <button class="login-btn seller-btn">
+                        <span>Login as Seller</span>
+                    </button>
+                </div>
+                <div class="login-card buyer-card" data-type="buyer">
+                    <div class="card-header">
+                        <div class="card-icon-large">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <h3 class="card-title">Buyer</h3>
+                    </div>
+                    <div class="card-content">
+                        <p class="card-description">
+                            Customers looking for unique, authentic products and services from local creators.
+                        </p>
+                        <ul class="card-features">
+                            <li>Browse products</li>
+                            <li>Learn skills</li>
+                            <li>Support artisans</li>
+                        </ul>
+                    </div>
+                    <button class="login-btn buyer-btn">
+                        <span>Login as Buyer</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title">
+                <span class="gradient-text rotate-in-text">Why NammaKart?</span>
+            </h2>
+            <div class="about-grid">
+                <div class="about-card scroll-reveal stagger-1">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                        </svg>
+                    </div>
+                    <h3>Simple & Easy</h3>
+                    <p>Built for everyone. No complex steps. Just simple, clear actions.</p>
+                </div>
+                <div class="about-card scroll-reveal stagger-2">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                    <h3>Support Local</h3>
+                    <p>Connect directly with artisans and small businesses in your community.</p>
+                </div>
+                <div class="about-card scroll-reveal stagger-3">
+                    <div class="about-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <h3>Learn & Grow</h3>
+                    <p>Not just products - learn new skills from experienced creators.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3 class="gradient-text">NammaKart</h3>
+                    <p>Connecting communities through creativity</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-section">
+                        <h4>Platform</h4>
+                        <a href="seller.html">For Sellers</a>
+                        <a href="buyer.html">For Buyers</a>
+                        <a href="enterprise.html">For Enterprise</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Support</h4>
+                        <a href="#">Help Center</a>
+                        <a href="#">Contact Us</a>
+                        <a href="#">Accessibility</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="tamil-quote">"கைத்தொழில் கற்றவன் கைவிடான்"</p>
+                <p class="quote-translation">One who has learned a craft will never abandon it!</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+  <script>
+    // Hide-on-scroll header on homepage
+    (function(){
+      let lastY = window.scrollY;
+      const navbar = document.querySelector('.navbar');
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY;
+        if (!navbar) return;
+        if (y > lastY && y > 40) {
+          navbar.classList.add('hidden');
+        } else {
+          navbar.classList.remove('hidden');
+        }
+        lastY = y;
+      });
+    })();
+  </script>
+</body>
+</html>

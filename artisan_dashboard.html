@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Artisan Dashboard</title>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+	<h2>Artisan Dashboard</h2>
+	<button id="logout">Logout</button>
+
+	<section>
+		<h3>Your Profile</h3>
+		<pre id="me"></pre>
+	</section>
+
+	<section>
+		<h3>Edit Artisan Profile</h3>
+		<form id="profileForm">
+			Artisan Type: <input type="text" id="artisan_type" /><br/><br/>
+			Bio: <textarea id="bio"></textarea><br/><br/>
+			Skills: <input type="text" id="skills" placeholder="e.g. weaving, pottery" /><br/><br/>
+			Shop Name: <input type="text" id="shop_name" /><br/><br/>
+			<button type="submit">Save</button>
+		</form>
+		<p id="status"></p>
+	</section>
+
+	<script>
+		const token = localStorage.getItem('token');
+		if (!token) {
+			window.location.href = 'login.html';
+		}
+
+		async function fetchMe() {
+			const res = await fetch('http://localhost:3000/me', {
+				headers: { 'Authorization': `Bearer ${token}` }
+			});
+			const data = await res.json();
+			document.getElementById('me').textContent = JSON.stringify(data, null, 2);
+			if (data.artisan_profile) {
+				document.getElementById('artisan_type').value = data.artisan_profile.artisan_type || '';
+				document.getElementById('bio').value = data.artisan_profile.bio || '';
+				document.getElementById('skills').value = data.artisan_profile.skills || '';
+				document.getElementById('shop_name').value = data.artisan_profile.shop_name || '';
+			}
+		}
+
+		document.getElementById('profileForm').addEventListener('submit', async (e) => {
+			e.preventDefault();
+			const payload = {
+				artisan_type: document.getElementById('artisan_type').value,
+				bio: document.getElementById('bio').value,
+				skills: document.getElementById('skills').value,
+				shop_name: document.getElementById('shop_name').value,
+			};
+			const res = await fetch('http://localhost:3000/artisan/profile', {
+				method: 'PUT',
+				headers: {
+					'Content-Type': 'application/json',
+					'Authorization': `Bearer ${token}`
+				},
+				body: JSON.stringify(payload)
+			});
+			const data = await res.json();
+			document.getElementById('status').textContent = res.ok ? 'Saved' : (data.message || 'Error');
+			fetchMe();
+		});
+
+		document.getElementById('logout').addEventListener('click', () => {
+			localStorage.removeItem('token');
+			window.location.href = 'login.html';
+		});
+
+		fetchMe();
+	</script>
+</body>
+</html>
+
+

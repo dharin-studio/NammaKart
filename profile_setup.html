@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Complete Your Profile - NammaKart</title>
+	<link rel="stylesheet" href="styles.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+	<nav class="navbar">
+		<div class="nav-container">
+			<div class="nav-logo">
+				<a href="index.html">
+					<img src="assets/logo.png?height=40&width=120&text=NammaKart+Logo" alt="NammaKart Logo" class="logo-image">
+					<h2 class="logo-text">NammaKart</h2>
+				</a>
+			</div>
+		</div>
+	</nav>
+
+	<main class="login-page">
+		<div class="login-container">
+			<div class="login-header">
+				<div class="login-icon">
+					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+						<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+						<circle cx="12" cy="7" r="4"/>
+					</svg>
+				</div>
+				<h1 class="login-title gradient-text typewriter">Complete Your Profile</h1>
+				<p class="login-subtitle slide-in-text">A few details to get you started</p>
+			</div>
+
+			<form class="login-form" id="profileForm">
+				<div class="form-group">
+					<label for="name" class="form-label">Name</label>
+					<input type="text" id="name" class="form-input" placeholder="Your name" required>
+				</div>
+				<div class="form-group">
+					<label for="phone" class="form-label">Phone</label>
+					<input type="text" id="phone" class="form-input" placeholder="Mobile number">
+				</div>
+				<div class="form-group">
+					<label for="location" class="form-label">Location</label>
+					<input type="text" id="location" class="form-input" placeholder="City, Country">
+				</div>
+				<div class="form-group">
+					<label for="profile_image" class="form-label">Profile Image URL</label>
+					<input type="text" id="profile_image" class="form-input" placeholder="https://...">
+				</div>
+
+				<!-- Artisan-only fields -->
+				<div id="artisanFields" style="display:none;">
+					<hr style="border:none; height:0; margin: 8px 0;">
+					<div class="form-group">
+						<label for="artisan_type" class="form-label">Artisan Type</label>
+						<input type="text" id="artisan_type" class="form-input" placeholder="e.g., Weaver, Potter">
+					</div>
+					<div class="form-group">
+						<label for="shop_name" class="form-label">Shop Name</label>
+						<input type="text" id="shop_name" class="form-input" placeholder="Your shop name">
+					</div>
+					<div class="form-group">
+						<label for="skills" class="form-label">Skills</label>
+						<input type="text" id="skills" class="form-input" placeholder="e.g., weaving, dyeing">
+					</div>
+					<div class="form-group">
+						<label for="bio" class="form-label">Bio</label>
+						<textarea id="bio" class="form-input" placeholder="Tell buyers about your craft" style="min-height:100px;"></textarea>
+					</div>
+				</div>
+				<button type="submit" class="submit-btn">
+					<svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+						<polyline points="20 6 9 17 4 12"/>
+					</svg>
+					Save & Continue
+				</button>
+			</form>
+			<p id="message"></p>
+		</div>
+	</main>
+
+	<!-- Success Toast -->
+	<div id="toast" style="position:fixed; top:20px; right:20px; z-index:9999; display:none; align-items:center; gap:12px; background:#fff; border:1px solid rgba(0,0,0,0.08); box-shadow:0 10px 30px rgba(201,123,61,0.25); padding:12px 16px; border-radius:10px;">
+		<svg id="toastCheck" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2e7d32" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));">
+			<path d="M20 6L9 17l-5-5" style="stroke-dasharray: 40; stroke-dashoffset: 40;"></path>
+		</svg>
+		<span id="toastMsg" style="font-family: 'Inter', sans-serif; color:#2e7d32; font-weight:600;">Saved</span>
+	</div>
+	<style>
+		@keyframes toastIn { from { opacity:0; transform: translateY(-10px) scale(0.98);} to { opacity:1; transform: translateY(0) scale(1);} }
+		@keyframes toastOut { from { opacity:1; transform: translateY(0) scale(1);} to { opacity:0; transform: translateY(-10px) scale(0.98);} }
+		@keyframes drawCheck { to { stroke-dashoffset: 0; } }
+	</style>
+
+	<script>
+		// Hide-on-scroll header
+		(function(){
+			let lastY = window.scrollY;
+			const navbar = document.querySelector('.navbar');
+			window.addEventListener('scroll', () => {
+				const y = window.scrollY;
+				if (!navbar) return;
+				if (y > lastY && y > 40) {
+					navbar.classList.add('hidden');
+				} else {
+					navbar.classList.remove('hidden');
+				}
+				lastY = y;
+			});
+		})();
+
+		function showToast(message){
+			const toast = document.getElementById('toast');
+			const msg = document.getElementById('toastMsg');
+			const check = document.querySelector('#toastCheck path');
+			msg.textContent = message;
+			toast.style.display = 'flex';
+			toast.style.animation = 'toastIn 250ms ease-out forwards';
+			check.style.animation = 'drawCheck 600ms ease forwards';
+			setTimeout(() => {
+				toast.style.animation = 'toastOut 250ms ease-in forwards';
+				setTimeout(() => { toast.style.display = 'none'; check.style.animation = 'none'; check.style.strokeDashoffset = 0; }, 240);
+			}, 1100);
+		}
+
+		document.getElementById('profileForm').addEventListener('submit', async function(e){
+			e.preventDefault();
+			const token = localStorage.getItem('token');
+			if (!token) { window.location.href = 'login.html'; return; }
+			const payload = {
+				name: document.getElementById('name').value.trim(),
+				phone: document.getElementById('phone').value.trim(),
+				location: document.getElementById('location').value.trim(),
+				profile_image: document.getElementById('profile_image').value.trim(),
+			};
+			const res = await fetch('http://localhost:3000/me', {
+				method: 'PUT',
+				headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+				body: JSON.stringify(payload)
+			});
+			const data = await res.json();
+			if (res.ok) {
+				// If artisan and artisan fields present, upsert artisan_profile as well
+				const role = (data.user?.role || '').toLowerCase();
+				if (role === 'artisan') {
+					const artisanPayload = {
+						artisan_type: document.getElementById('artisan_type').value.trim(),
+						bio: document.getElementById('bio').value.trim(),
+						skills: document.getElementById('skills').value.trim(),
+						shop_name: document.getElementById('shop_name').value.trim()
+					};
+					await fetch('http://localhost:3000/artisan/profile', {
+						method: 'PUT',
+						headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+						body: JSON.stringify(artisanPayload)
+					});
+				}
+
+				showToast('Profile saved');
+				setTimeout(() => {
+					if (role === 'artisan') window.location.href = 'artisan_dashboard.html';
+					else if (role === 'buyer') window.location.href = 'buyer.html';
+					else window.location.href = 'enterprise.html';
+				}, 900);
+			} else {
+				document.getElementById('message').textContent = data.message || 'Save failed';
+			}
+		});
+
+		// Prefill with /me
+		(async function prefill(){
+			const token = localStorage.getItem('token');
+			if (!token) return;
+			const res = await fetch('http://localhost:3000/me', {
+				headers: { 'Authorization': `Bearer ${token}` }
+			});
+			const data = await res.json();
+			if (data?.user) {
+				document.getElementById('name').value = data.user.name || '';
+				document.getElementById('phone').value = data.user.phone || '';
+				document.getElementById('location').value = data.user.location || '';
+				document.getElementById('profile_image').value = data.user.profile_image || '';
+				// If artisan, show artisan fields and prefill if available
+				if ((data.user.role || '').toLowerCase() === 'artisan') {
+					document.getElementById('artisanFields').style.display = '';
+					if (data.artisan_profile) {
+						document.getElementById('artisan_type').value = data.artisan_profile.artisan_type || '';
+						document.getElementById('shop_name').value = data.artisan_profile.shop_name || '';
+						document.getElementById('skills').value = data.artisan_profile.skills || '';
+						document.getElementById('bio').value = data.artisan_profile.bio || '';
+					}
+				}
+			}
+		})();
+	</script>
+</body>
+</html>
+
+

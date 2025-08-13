@@ -1,0 +1,1187 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Complete color palette transformation to artisan paper theme */
+  --primary-bg: #fef9f4;
+  --secondary-bg: #d6c6a1;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --text-primary: #4f3b2b;
+  --text-secondary: #6b5b4b;
+  --accent-clay: #c97b3d;
+  --accent-walnut: #4f3b2b;
+  --accent-parchment: #d6c6a1;
+  --gradient-1: linear-gradient(135deg, #c97b3d, #d6c6a1);
+  --gradient-2: linear-gradient(135deg, #4f3b2b, #c97b3d);
+  --gradient-3: linear-gradient(135deg, #d6c6a1, #c97b3d);
+  --border-color: rgba(79, 59, 43, 0.2);
+  --hover-bg: rgba(201, 123, 61, 0.1);
+  --paper-texture: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d6c6a1' fill-opacity='0.1'%3E%3Ccircle cx='7' cy='7' r='1'/%3E%3Ccircle cx='53' cy='53' r='1'/%3E%3Ccircle cx='23' cy='43' r='1'/%3E%3Ccircle cx='37' cy='17' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Updated font imports to artisan-friendly fonts */
+@import url("https://fonts.googleapis.com/css2?family=Amatic+SC:wght@400;700&family=DM+Sans:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap");
+
+body {
+  /* Complete background transformation to paper texture */
+  font-family: "DM Sans", sans-serif;
+  background: var(--primary-bg);
+  background-image: var(--paper-texture), linear-gradient(45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%);
+  background-size: 60px 60px, 20px 20px, 20px 20px;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Added paper grain overlay effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.02'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Updated navigation with same background as website */
+.navbar {
+  background: var(--primary-bg);
+  background-image: var(--paper-texture), linear-gradient(45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(214, 198, 161, 0.05) 25%, transparent 25%);
+  background-size: 60px 60px, 20px 20px, 20px 20px;
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  border-bottom: none;
+  transition: transform 0.25s ease;
+}
+
+.navbar.hidden {
+  transform: translateY(-110%);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.nav-logo a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.logo-image {
+  height: 40px;
+  width: auto;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.logo-image:hover {
+  transform: scale(1.05);
+  filter: brightness(1.1);
+}
+
+.logo-text {
+  /* Updated logo with artisan handwritten font */
+  font-family: "Amatic SC", cursive;
+  font-size: 2.5rem;
+  font-weight: 700;
+  background: var(--gradient-2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+/* Added hand-drawn underline to logo */
+.logo-text::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='3' viewBox='0 0 100 3' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,1.5 Q25,0.5 50,1.5 T100,1.5' stroke='%23c97b3d' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+/* Hand-drawn hover effect for navigation */
+.nav-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='2' viewBox='0 0 100 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,1 Q25,0.5 50,1 T100,1' stroke='%23c97b3d' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Updated hero section with paper card aesthetic */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 0 4rem;
+  position: relative;
+}
+
+/* Added decorative sketch elements */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 20%;
+  left: 5%;
+  width: 100px;
+  height: 100px;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M20,20 Q30,10 40,20 T60,20 Q70,30 60,40 T40,40 Q30,50 40,60 T60,60 Q70,70 60,80 T40,80 Q30,90 20,80 T20,60 Q10,50 20,40 T20,20' stroke='%23c97b3d' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  bottom: 20%;
+  right: 5%;
+  width: 80px;
+  height: 80px;
+  background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10,40 Q20,20 40,30 T70,40 Q60,60 40,50 T10,40' stroke='%234f3b2b' stroke-width='1.5' fill='none' opacity='0.3'/%3E%3C/svg%3E");
+  opacity: 0.3;
+  animation: float 8s ease-in-out infinite reverse;
+}
+
+.hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.hero-title {
+  /* Updated hero title with artisan handwritten font */
+  font-family: "Amatic SC", cursive;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title .gradient-text {
+  display: block;
+  background: var(--gradient-2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+}
+
+/* Added hand-drawn accent marks */
+.hero-title .gradient-text::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: url("data:image/svg+xml,%3Csvg width='100' height='4' viewBox='0 0 100 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,2 Q25,1 50,2 T100,2' stroke='%23c97b3d' stroke-width='2' fill='none' opacity='0.6'/%3E%3C/svg%3E");
+  background-size: 100% 100%;
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+}
+
+/* Updated explore button with paper card style */
+.explore-btn {
+  background: var(--card-bg);
+  border: 2px solid var(--accent-clay);
+  border-radius: 0;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 4px 4px 0px var(--accent-clay);
+  transform: rotate(-1deg);
+  font-family: "Amatic SC", cursive;
+  font-size: 1.3rem;
+}
+
+.explore-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 4px 4px 0px var(--accent-clay);
+}
+
+/* Updated floating cards with paper cutout style - NO SHAKE */
+.hero-visual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-image-container {
+  position: relative;
+  max-width: 500px;
+  width: 100%;
+}
+
+.hero-image {
+  width: 100%;
+  height: auto;
+  border-radius: 15px;
+  box-shadow: 4px 4px 8px rgba(79, 59, 43, 0.2);
+  transition: all 0.3s ease;
+}
+
+.hero-image:hover {
+  transform: translateY(-5px);
+  box-shadow: 6px 6px 12px rgba(79, 59, 43, 0.25);
+}
+
+.image-frame {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  right: -8px;
+  bottom: -8px;
+  border: 2px solid var(--accent-clay);
+  border-radius: 20px;
+  z-index: -1;
+  transform: rotate(1deg);
+}
+
+/* Updated login section with paper aesthetic */
+.login-section {
+  padding: 6rem 0;
+  background: linear-gradient(135deg, rgba(214, 198, 161, 0.1) 0%, rgba(255, 255, 255, 0.1) 100%);
+  position: relative;
+}
+
+/* Added decorative border */
+/* separator line below header removed intentionally */
+
+/* Enhanced toast styling (applies to pages using #toast) */
+#toast {
+  background: rgba(255, 255, 255, 0.9) !important;
+  backdrop-filter: blur(8px);
+  border: 2px solid var(--accent-clay) !important;
+  box-shadow: 0 20px 40px rgba(201, 123, 61, 0.25) !important;
+  border-radius: 12px !important;
+}
+
+#toastMsg {
+  color: var(--text-primary) !important;
+}
+
+#toastCheck {
+  stroke: var(--accent-walnut) !important;
+}
+
+.login-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.section-title {
+  /* Updated section titles with artisan font */
+  font-family: "Amatic SC", cursive;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  font-family: "Caveat", cursive;
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  margin-bottom: 3rem;
+}
+
+.login-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* Updated login cards with wiggle effect (not shake) */
+.login-card {
+  background: var(--card-bg);
+  border: 2px solid var(--accent-clay);
+  border-radius: 0;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 4px 4px 8px rgba(79, 59, 43, 0.2);
+  transform: rotate(-1deg);
+}
+
+.login-card:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.login-card:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+.login-card:hover {
+  transform: rotate(0deg) translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(201, 123, 61, 0.3);
+  animation: cardGlow 2s ease-in-out infinite;
+}
+
+.card-header {
+  margin-bottom: 1.5rem;
+}
+
+.card-icon-large {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  color: var(--accent-clay);
+}
+
+.card-icon-large svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.card-title {
+  /* Updated card titles with artisan font */
+  font-family: "Amatic SC", cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.card-description {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.card-features {
+  list-style: none;
+  margin-bottom: 2rem;
+}
+
+.card-features li {
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  position: relative;
+  padding-left: 1.5rem;
+}
+
+/* Hand-drawn bullet points */
+.card-features li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  color: var(--accent-clay);
+  font-size: 0.8rem;
+}
+
+/* Updated login buttons with paper style */
+.login-btn {
+  background: var(--accent-clay);
+  border: 2px solid var(--accent-walnut);
+  border-radius: 0;
+  padding: 0.8rem 1.5rem;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  font-family: "Amatic SC", cursive;
+  font-size: 1.2rem;
+  box-shadow: 2px 2px 4px rgba(79, 59, 43, 0.3);
+}
+
+.login-btn:hover {
+  background: var(--accent-walnut);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 6px rgba(79, 59, 43, 0.3);
+}
+
+/* Updated about section */
+.about-section {
+  padding: 6rem 0;
+  background: var(--primary-bg);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  text-align: center;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+/* Updated about cards with wiggle effect (not shake) */
+.about-card {
+  background: var(--card-bg);
+  border: 2px solid var(--accent-clay);
+  border-radius: 0;
+  padding: 2rem;
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: 4px 4px 8px rgba(79, 59, 43, 0.2);
+  transform: rotate(-1deg);
+}
+
+.about-card:nth-child(2) {
+  transform: rotate(1deg);
+}
+
+.about-card:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+.about-card:hover {
+  transform: rotate(0deg) translateY(-10px) scale(1.02);
+  box-shadow: 0 25px 50px rgba(201, 123, 61, 0.3);
+  animation: cardGlow 2s ease-in-out infinite;
+}
+
+.about-icon {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 1rem;
+  color: var(--accent-clay);
+}
+
+.about-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.about-card h3 {
+  /* Updated about card titles */
+  font-family: "Amatic SC", cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.about-card p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Updated footer with paper style */
+.footer {
+  background: var(--secondary-bg);
+  padding: 3rem 0 1rem;
+  border-top: 4px solid var(--accent-clay);
+  border-image: url("data:image/svg+xml,%3Csvg width='100' height='4' viewBox='0 0 100 4' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,2 Q25,1 50,2 T100,2' stroke='%23c97b3d' stroke-width='2' fill='none'/%3E%3C/svg%3E")
+    2;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-logo h3 {
+  font-family: "Amatic SC", cursive;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo p {
+  font-family: "Caveat", cursive;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.footer-section h4 {
+  font-family: "Amatic SC", cursive;
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.footer-section a {
+  display: block;
+  color: var(--text-secondary);
+  text-decoration: none;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.footer-section a:hover {
+  color: var(--accent-clay);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 2px solid var(--border-color);
+  border-image: url("data:image/svg+xml,%3Csvg width='100' height='2' viewBox='0 0 100 2' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0,1 Q25,0.5 50,1 T100,1' stroke='%234f3b2b' stroke-width='1' fill='none' opacity='0.5'/%3E%3C/svg%3E")
+    2;
+}
+
+.tamil-quote {
+  font-family: "Amatic SC", cursive;
+  font-size: 1.4rem;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  font-weight: 700;
+}
+
+.quote-translation {
+  font-family: "Caveat", cursive;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-style: italic;
+}
+
+.footer-bottom p {
+  font-family: "Caveat", cursive;
+  color: var(--text-secondary);
+}
+
+/* Login Page Specific Styles */
+.back-btn {
+  position: fixed;
+  top: 100px;
+  left: 2rem;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  background: var(--card-bg);
+  border: 2px solid var(--accent-clay);
+  border-radius: 0;
+  box-shadow: 2px 2px 4px rgba(79, 59, 43, 0.2);
+  transition: all 0.3s ease;
+  font-family: "Amatic SC", cursive;
+  font-size: 1.2rem;
+}
+
+.back-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 4px 4px 8px rgba(79, 59, 43, 0.3);
+}
+
+.back-btn svg {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 2rem 4rem;
+  background: var(--primary-bg);
+  background-image: var(--paper-texture);
+}
+
+.login-page .login-container {
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--card-bg);
+  border: 2px solid var(--accent-clay);
+  border-radius: 0;
+  padding: 2rem;
+  box-shadow: 6px 6px 12px rgba(79, 59, 43, 0.2);
+  transform: rotate(-1deg);
+  position: relative;
+  z-index: 2;
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 1rem;
+  color: var(--accent-clay);
+}
+
+.login-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.5;
+}
+
+.login-title {
+  font-family: "Amatic SC", cursive;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  background: var(--gradient-2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.login-subtitle {
+  font-family: "Caveat", cursive;
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+}
+
+.login-form {
+  margin-bottom: 1.5rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-family: "Amatic SC", cursive;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.8rem;
+  border: 2px solid var(--border-color);
+  border-radius: 0;
+  background: var(--primary-bg);
+  color: var(--text-primary);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: "DM Sans", sans-serif;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent-clay);
+  box-shadow: 2px 2px 4px rgba(201, 123, 61, 0.2);
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--accent-clay);
+  border: 2px solid var(--accent-walnut);
+  border-radius: 0;
+  padding: 1rem;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: "Amatic SC", cursive;
+  font-size: 1.3rem;
+  box-shadow: 2px 2px 4px rgba(79, 59, 43, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.submit-btn:hover {
+  background: var(--accent-walnut);
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 6px rgba(79, 59, 43, 0.3);
+}
+
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  stroke-width: 2;
+}
+
+.login-footer {
+  text-align: center;
+}
+
+.login-footer p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.link {
+  color: var(--accent-clay);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.features-sidebar {
+  position: fixed;
+  right: 2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--card-bg);
+  border: 2px solid var(--accent-clay);
+  border-radius: 0;
+  padding: 1.5rem;
+  box-shadow: 4px 4px 8px rgba(79, 59, 43, 0.2);
+  transform: translateY(-50%) rotate(1deg);
+  max-width: 250px;
+  z-index: 1;
+}
+
+.sidebar-title {
+  font-family: "Amatic SC", cursive;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.feature-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-clay);
+  stroke-width: 1.5;
+  flex-shrink: 0;
+}
+
+/* Fix hero section visibility */
+.hero {
+  position: relative;
+  z-index: 1;
+  background: var(--primary-bg);
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Ensure gradient text is visible */
+.gradient-text {
+  background: var(--gradient-2) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  background-clip: text !important;
+  display: inline-block;
+}
+
+/* Simplified Professional Animation Classes */
+.fade-in-text {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.fade-in-delay-1 {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.2s forwards;
+}
+
+.fade-in-delay-2 {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.4s forwards;
+}
+
+.fade-in-delay-3 {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 0.6s forwards;
+}
+
+.slide-in-text {
+  opacity: 0;
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.slide-in-right {
+  opacity: 0;
+  animation: slideUp 0.6s ease-out forwards;
+}
+
+.bounce-in-text {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.zoom-in-text {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.rotate-in-text {
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Typewriter effect for login pages */
+.typewriter {
+  overflow: hidden;
+  border-right: 3px solid var(--accent-clay);
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typewriter 2s steps(30, end), blink-caret 0.75s step-end infinite;
+}
+
+.typewriter-delay-1 {
+  overflow: hidden;
+  border-right: 3px solid var(--accent-clay);
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typewriter 2s steps(30, end) 0.5s both, blink-caret 0.75s step-end infinite 0.5s;
+}
+
+.typewriter-delay-2 {
+  overflow: hidden;
+  border-right: 3px solid var(--accent-clay);
+  white-space: nowrap;
+  margin: 0 auto;
+  animation: typewriter 2s steps(30, end) 1s both, blink-caret 0.75s step-end infinite 1s;
+}
+
+/* Simplified hover animations */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 59, 43, 0.15);
+}
+
+.hover-rotate {
+  transition: transform 0.2s ease;
+}
+
+.hover-rotate:hover {
+  transform: translateY(-1px);
+}
+
+/* Simplified page transitions */
+.page-transition {
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.page-transition.loaded {
+  opacity: 1;
+}
+
+/* Simplified scroll reveal animations */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease-out;
+}
+
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.5s ease-out;
+}
+
+.scroll-reveal-left.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translateX(20px);
+  transition: all 0.5s ease-out;
+}
+
+.scroll-reveal-right.revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Simplified stagger delays */
+.stagger-1 {
+  animation-delay: 0.1s;
+}
+.stagger-2 {
+  animation-delay: 0.2s;
+}
+.stagger-3 {
+  animation-delay: 0.3s;
+}
+
+/* Mobile responsiveness for login pages */
+@media (max-width: 768px) {
+  .back-btn {
+    top: 80px;
+    left: 1rem;
+    font-size: 1rem;
+  }
+
+  .login-page {
+    padding: 6rem 1rem 2rem;
+  }
+
+  .login-page .login-container {
+    padding: 1.5rem;
+    transform: rotate(0deg);
+  }
+
+  .features-sidebar {
+    display: none;
+  }
+
+  .login-title {
+    font-size: 2rem;
+  }
+
+  .hero-title {
+    font-size: 2.5rem;
+  }
+
+  .hero-container {
+    padding: 0 1rem;
+  }
+
+  /* Navbar responsive: stack links under logo and reduce spacing */
+  .nav-container {
+    flex-wrap: wrap;
+    padding: 0 1rem;
+  }
+  .nav-links {
+    width: 100%;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  /* Login/section card spacing */
+  .login-cards {
+    gap: 1rem;
+  }
+  .login-card {
+    padding: 1.25rem;
+  }
+  .about-grid {
+    gap: 1rem;
+  }
+
+  /* Footer stack */
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+  .footer-links {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .features-sidebar {
+    position: static;
+    transform: none;
+    margin: 2rem auto 0;
+    max-width: 400px;
+  }
+
+  .login-page {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Additional breakpoint for hero grid */
+@media (max-width: 900px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .hero-visual {
+    margin-top: 1rem;
+  }
+}
+
+/* Additional responsive tweaks */
+@media (max-width: 900px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .nav-container {
+    padding: 0 1rem;
+  }
+  .nav-links {
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 0.75rem;
+  }
+  .section-title { font-size: 2.2rem; }
+  .section-subtitle { font-size: 1.1rem; }
+  .login-cards { gap: 1rem; }
+}
+
+/* Make pre blocks wrap on small screens (e.g., artisan dashboard) */
+pre { white-space: pre-wrap; word-break: break-word; }
+
+/* Animation Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Clean glow animation for cards */
+@keyframes cardGlow {
+  0% {
+    box-shadow: 0 25px 50px rgba(201, 123, 61, 0.3);
+  }
+  50% {
+    box-shadow: 0 25px 50px rgba(201, 123, 61, 0.4);
+  }
+  100% {
+    box-shadow: 0 25px 50px rgba(201, 123, 61, 0.3);
+  }
+}
+
+/* Typewriter animation */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: var(--accent-clay);
+  }
+}
